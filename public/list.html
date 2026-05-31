@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据列表</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>📋 数据列表</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Name</th></tr>
+      </thead>
+      <tbody id="tb"></tbody>
+    </table>
+    <a href="/" class="btn">返回首页</a>
+  </div>
+  <script>
+    (async () => {
+      try {
+        const res = await fetch('/api/lis');
+        const data = await res.json();
+        document.getElementById('tb').innerHTML = data
+          .map(d => `<tr><td>${d.id}</td><td>${d.name}</td></tr>`)
+          .join('');
+      } catch (err) {
+        document.getElementById('tb').innerHTML =
+          '<tr><td colspan="2">加载失败</td></tr>';
+      }
+    })();
+  </script>
+</body>
+</html>
